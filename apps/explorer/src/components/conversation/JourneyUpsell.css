@@ -1,0 +1,53 @@
+.journey-upsell {
+  width: 100%;
+  padding: var(--space-md);
+  background: linear-gradient(
+    145deg,
+    rgba(212, 196, 239, 0.35) 0%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  border: 1px solid rgba(139, 122, 174, 0.22);
+  border-radius: var(--radius-md);
+}
+
+.journey-upsell__eyebrow {
+  margin: 0 0 var(--space-xs);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.journey-upsell__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+  line-height: var(--line-height-tight);
+  color: var(--color-text-primary);
+}
+
+.journey-upsell__price {
+  margin: var(--space-xs) 0 var(--space-sm);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.journey-upsell__copy {
+  margin: 0 0 var(--space-md);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  color: var(--color-text-secondary);
+}
+
+.journey-upsell__button {
+  width: 100%;
+}
+
+@media (min-width: 721px) {
+  .journey-upsell__button {
+    width: auto;
+  }
+}

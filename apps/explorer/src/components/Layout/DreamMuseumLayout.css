@@ -1,0 +1,226 @@
+.museum {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  color: var(--color-text-primary);
+}
+
+/* Sky layers */
+
+.museum__sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(180deg, #ddd4f0 0%, #c8d0ef 38%, #d8cce8 68%, #ead8df 100%);
+}
+
+.museum__cloud {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.museum__cloud--one {
+  width: min(52vw, 420px);
+  height: min(28vw, 220px);
+  top: 8%;
+  left: 18%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.75) 0%, transparent 70%);
+}
+
+.museum__cloud--two {
+  width: min(44vw, 360px);
+  height: min(24vw, 190px);
+  top: 22%;
+  right: 8%;
+  background: radial-gradient(circle, rgba(230, 220, 248, 0.8) 0%, transparent 72%);
+}
+
+.museum__cloud--three {
+  width: min(60vw, 480px);
+  height: min(22vw, 180px);
+  bottom: 12%;
+  left: 30%;
+  background: radial-gradient(circle, rgba(255, 245, 252, 0.65) 0%, transparent 68%);
+}
+
+.museum__moon {
+  position: absolute;
+  top: 10%;
+  right: 16%;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff 0%, rgba(255, 255, 255, 0.35) 100%);
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.45);
+  opacity: 0.85;
+}
+
+/* Stars */
+
+.museum__particles {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.museum__star {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+  animation: star-float 8s ease-in-out infinite;
+}
+
+.museum__star.star--sm {
+  width: 3px;
+  height: 3px;
+  opacity: 0.55;
+}
+
+.museum__star.star--md {
+  width: 4px;
+  height: 4px;
+  opacity: 0.75;
+}
+
+@keyframes star-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+
+  50% {
+    transform: translateY(-6px);
+    opacity: 0.9;
+  }
+}
+
+/* Frame layout */
+
+.museum__frame {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr) minmax(5rem, 9rem);
+  gap: clamp(1rem, 2.5vw, 2rem);
+  min-height: 100svh;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: stretch;
+}
+
+.museum__sidebar {
+  display: flex;
+}
+
+.museum__main {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.museum__accent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 4rem;
+}
+
+/* Exhibit orb */
+
+.exhibit-orb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.exhibit-orb__sphere {
+  position: relative;
+  width: clamp(4.5rem, 8vw, 6.5rem);
+  height: clamp(4.5rem, 8vw, 6.5rem);
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.55)  0%,
+    rgba(210, 195, 235, 0.35) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 8px 32px rgba(120, 100, 160, 0.18),
+    inset 0 -8px 20px rgba(180, 150, 200, 0.15);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+
+.exhibit-orb__mist {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 190, 210, 0.75) 0%, rgba(200, 180, 230, 0.2) 70%);
+  animation: orb-glow 6s ease-in-out infinite;
+}
+
+.exhibit-orb__label {
+  margin: 0;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+@keyframes orb-glow {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@media (max-width: 960px) {
+  .museum__frame {
+    grid-template-columns: minmax(9rem, 12rem) minmax(0, 1fr);
+  }
+
+  .museum__accent {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .museum__frame {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    gap: var(--space-md);
+    padding: var(--space-md);
+  }
+
+  .museum__sidebar {
+    order: 1;
+  }
+
+  .museum__main {
+    order: 2;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .museum__star,
+  .exhibit-orb__mist {
+    animation: none;
+  }
+}
